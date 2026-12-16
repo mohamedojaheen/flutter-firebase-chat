@@ -2,7 +2,7 @@
 
 **A real-time one-to-one messenger for Android with presence, typing indicators, read receipts and push notifications.**
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-DD2C00?logo=firebase&logoColor=white) ![Cloud Functions](https://img.shields.io/badge/Cloud%20Functions-4285F4?logo=googlecloud&logoColor=white)
+[![Tests](https://github.com/mohamedojaheen/flutter-firebase-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/mohamedojaheen/flutter-firebase-chat/actions/workflows/ci.yml) ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-DD2C00?logo=firebase&logoColor=white) ![Cloud Functions](https://img.shields.io/badge/Cloud%20Functions-4285F4?logo=googlecloud&logoColor=white)
 
 ## Features
 
@@ -71,8 +71,15 @@ cd functions && npm install && firebase deploy --only functions
 
 No Firebase keys are committed; `flutterfire configure` creates your own.
 
+## Notifications
+
+`functions/index.js` sends through the FCM HTTP v1 API with `messaging().send()`, on the app's high-importance channel, and deletes device tokens that are no longer registered. It replaces `sendToDevice`, which Firebase has retired.
+
+## Tests
+
+`node --test functions/test/*.test.js` runs the function against in-memory stand-ins: the message it builds, a receiver without a token, and removal of a dead token. It has not been run against a live Firebase project.
+
 ## Before real use
 
 - Write security rules so users can read only their own conversations. Test mode leaves everything open.
-- `functions/index.js` uses `sendToDevice`, which Firebase has retired. Move to `messaging().send()` for notifications to work on new projects.
 - Messages are not end-to-end encrypted.

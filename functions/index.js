@@ -36,25 +36,39 @@ exports.sendChatNotification = functions.firestore
       const senderName = senderDoc.exists ?
         senderDoc.data().name : "New Message";
 
-      // 3. Construct Notification Payload
-      const payload = {
+      // 3. Build the message. Data values must be strings.
+      const notification = {
+        token,
         notification: {
           title: senderName,
-          body: message.text,
-          sound: "default",
-          clickAction: "FLUTTER_NOTIFICATION_CLICK",
+          body: String(message.text),
         },
         data: {
-          senderId: senderId,
-          chatId: context.params.chatId,
+          senderId: String(senderId),
+          chatId: String(context.params.chatId),
         },
+        android: {
+          priority: "high",
+          notification: {
+            channelId: "high_importance_channel",
+            sound: "default",
+            clickAction: "FLUTTER_NOTIFICATION_CLICK",
+          },
+        },
+        apns: {payload: {aps: {sound: "default"}}},
       };
 
-      // 4. Send Message via FCM
+      // 4. Send it with the FCM HTTP v1 API
       try {
-        return await admin.messaging().sendToDevice(token, payload);
+        return await admin.messaging().send(notification);
       } catch (error) {
         console.error("Error sending notification:", error);
+        // Forget tokens that no longer belong to a device.
+        if (error.code === "messaging/registration-token-not-registered") {
+          await receiverDoc.ref.update({
+            fcmToken: admin.firestore.FieldValue.delete(),
+          });
+        }
         return null;
       }
     });
