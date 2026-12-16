@@ -1,72 +1,44 @@
-# Flutter Chat Application
+# Flutter Firebase Chat
 
-A real-time mobile chat application built with Flutter and Firebase as a final project for the Mobile Computing course. This app demonstrates the integration of Firebase Authentication, Cloud Firestore, and the Realtime Database to create a seamless messaging experience with a modern dark interface.
+**A real-time one-to-one messaging app with presence, typing indicators and read receipts.**
 
-## 📱 Features
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-DD2C00?logo=firebase&logoColor=white)
 
-* **Authentication**: Secure Email/Password Sign Up and Login.
-* **Real-time Messaging**: Instant message delivery using Cloud Firestore.
-* **Global Online Status**: Real-time "Online" and "Last Seen" indicators.
-* **Typing Indicators**: Live "Typing..." status shown to the receiver.
-* **Read Receipts**: Blue ticks indicate when a message has been read.
-* **AMOLED Dark Theme**: Battery-efficient and aesthetic dark UI.
+## Features
 
-## 🛠️ Tech Stack
+- Email and password sign-up and sign-in
+- Real-time messaging on Cloud Firestore
+- Online status and last seen, using the Realtime Database
+- "Typing..." indicator
+- Read receipts
+- Push notifications through a Cloud Function
+- True-black dark theme
 
-* **Frontend**: Flutter (Dart)
-* **Backend**: Firebase
-  * **Authentication**: User management and session handling.
-  * **Cloud Firestore**: Persistent storage for user profiles and chat history.
-  * **Realtime Database**: Ephemeral state management (Presence/Typing).
+## Architecture
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-* Flutter SDK installed.
-* Android Studio or VS Code configured.
-* A Firebase Project set up.
-
-### Installation
-
-1. **Clone the repository**
-
-```bash
-git clone https://github.com/yourusername/your-repo-name.git
-cd your-repo-name
+```mermaid
+flowchart LR
+    A[Flutter app] --> B[Firebase Auth]
+    A --> C[(Cloud Firestore<br/>users and messages)]
+    A --> D[(Realtime Database<br/>presence and typing)]
+    C --> E[Cloud Function]
+    E --> F[Push notification]
+    F --> A
 ```
 
-2. **Install Dependencies**
+## Run it
 
 ```bash
+git clone https://github.com/mohamedojaheen/flutter-firebase-chat.git
+cd flutter-firebase-chat
 flutter pub get
-```
-
-3. **Firebase Setup**
-   * Create a project in the [Firebase Console](https://console.firebase.google.com/).
-   * Add your Android app (package name: `com.example.chat_app`).
-   * Download `google-services.json` and place it in `android/app/`.
-   * Enable Authentication (Email/Password provider).
-   * Enable Firestore Database and Realtime Database in test mode.
-
-4. **Run the App**
-
-```bash
+dart pub global activate flutterfire_cli
+flutterfire configure        # creates your own Firebase config
 flutter run
 ```
 
-## 📸 Screenshots
+In the Firebase console, enable Email/Password authentication, Firestore and the Realtime Database, and write security rules that limit each user to their own chats before using it with real people.
 
-| Login Screen | Home Screen | Chat Screen |
-|--------------|-------------|-------------|
-| ![Login](screenshots/login.png) | ![Home](screenshots/home.png) | ![Chat](screenshots/chat.png) |
+## Download
 
-## Tested on Android 16 & 13
-
-## 📥 Download App
-
-<a href="https://github.com/mohamedojaheen/ChatApp/releases/tag/v1.0.0">
-  <img src="https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android" alt="Download APK" height="40">
-</a>
-
-[Click here to download the latest APK (v1.0.0)](https://github.com/mohamedojaheen/ChatApp/releases/tag/v1.0.0)
+[Android APK, v1.0.0](https://github.com/mohamedojaheen/flutter-firebase-chat/releases/tag/v1.0.0)

@@ -57,7 +57,7 @@ class DefaultFirebaseOptions {
     appId: 'YOUR_APP_ID',
     messagingSenderId: 'YOUR_SENDER_ID',
     projectId: 'your-project-id',
-    databaseURL: 'https://your-project-id-default-rtdb.europe-west1.firebasedatabase.app',
+    databaseURL: 'https://your-project-id-default-rtdb.firebaseio.com',
     storageBucket: 'your-project-id.firebasestorage.app',
   );
 }
