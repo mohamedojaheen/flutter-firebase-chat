@@ -38,7 +38,3 @@ flutter run
 ```
 
 In the Firebase console, enable Email/Password authentication, Firestore and the Realtime Database, and write security rules that limit each user to their own chats before using it with real people.
-
-## Download
-
-[Android APK, v1.0.0](https://github.com/mohamedojaheen/flutter-firebase-chat/releases/tag/v1.0.0)
